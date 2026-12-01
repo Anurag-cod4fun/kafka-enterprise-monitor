@@ -1,9 +1,10 @@
 {
   "name": "kafkaenterprisemoniter",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Anurag Patil",
   "license": "MIT",
+  "description": "Chromium desktop application for Kafka cluster monitoring, topic inspection, consumer lag, and event testing.",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -15,9 +16,9 @@
     "desktop": "electron electron/main.cjs",
     "backend:build": "mvn -f backend/pom.xml clean package -DskipTests",
     "icon:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-icon.ps1",
-    "dist:win": "npm run build && electron-builder --win nsis --x64",
-    "dist:mac": "npm run build && electron-builder --mac zip --x64 --arm64",
-    "dist:linux": "npm run build && electron-builder --linux zip --x64"
+    "dist:win": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "npm run build && electron-builder --mac zip --x64 --arm64 --publish never",
+    "dist:linux": "npm run build && electron-builder --linux zip --x64 --publish never"
   },
   "build": {
     "appId": "com.conduktor.kafkaops",

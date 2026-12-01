@@ -55,7 +55,7 @@ Build the backend jar once, then use the native OS build command. GitHub Actions
 
 ```powershell
 npm run backend:build   # produces backend/target/kafka-operations-service-0.1.0.jar
-npm run dist:win        # produces release/Kafka Operations Setup 0.1.0.exe
+npm run dist:win        # produces release/Kafka Operations Setup 0.1.1.exe
 npm run dist:mac        # macOS x64 and arm64 ZIPs; run on macOS
 npm run dist:linux      # Linux x64 ZIP; run on Linux
 ```
@@ -65,11 +65,12 @@ The packaged apps include the Spring Boot jar and a bundled Chromium/Electron sh
 To publish a GitHub release with Windows, macOS, and Linux assets, push a version tag after committing:
 
 ```powershell
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 The release workflow builds on native GitHub-hosted Windows, macOS, and Linux runners and attaches the installer/ZIP artifacts to the release.
+The macOS ZIPs are unsigned because Apple Developer signing credentials are not configured; macOS may require approval in Privacy & Security before opening them.
 
 Your friends still need a **Java 21+ runtime** on their machine, because the packaged app does not embed a JRE. To remove that requirement, add `jlink`/`jpackage` output to `extraResources` or ship a JRE folder and start the jar with that `java.exe`.
 

@@ -321,7 +321,7 @@ Artifacts:
 
 | Path                                       | Purpose                                                  |
 | ------------------------------------------ | -------------------------------------------------------- |
-| `release\Kafka Operations Setup 0.1.0.exe` | the installer you send                                   |
+| `release\Kafka Operations Setup 0.1.1.exe` | the installer you send                                   |
 | `release\win-unpacked\`                    | portable folder — run `Kafka Operations.exe`, no install |
 | `release\*.blockmap`                       | delta-update metadata (ignorable)                        |
 
