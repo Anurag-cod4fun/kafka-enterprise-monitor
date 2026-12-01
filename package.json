@@ -1,0 +1,69 @@
+{
+  "name": "kafkaenterprisemoniter",
+  "private": true,
+  "version": "0.1.0",
+  "author": "Anurag Patil",
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k --success first \"vite\" \"npm:dev:desktop\"",
+    "dev:desktop": "wait-on http://localhost:5173 && electron electron/main.cjs",
+    "kafka:start": "powershell -ExecutionPolicy Bypass -File scripts/start-kafka.ps1",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "desktop": "electron electron/main.cjs",
+    "backend:build": "mvn -f backend/pom.xml clean package -DskipTests",
+    "icon:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-icon.ps1",
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "dist:mac": "npm run build && electron-builder --mac zip --x64 --arm64",
+    "dist:linux": "npm run build && electron-builder --linux zip --x64"
+  },
+  "build": {
+    "appId": "com.conduktor.kafkaops",
+    "productName": "Kafka Operations",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/target/kafka-operations-service-0.1.0.jar",
+        "to": "backend/kafka-operations-service.jar"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5",
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.5",
+    "wait-on": "^9.5.1"
+  },
+  "dependencies": {
+    "lucide": "^0.468.0"
+  }
+}

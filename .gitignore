@@ -1,0 +1,59 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies and generated builds
+node_modules/
+dist/
+dist-ssr/
+release/
+backend/target/
+*.local
+
+# Unused Vite starter files
+/src/counter.ts
+/src/assets/hero.png
+/src/assets/typescript.svg
+/src/assets/vite.svg
+/public/icons.svg
+
+# Local diagnostics and QA artifacts
+*.log
+*.err
+*.out
+qa-*.png
+
+# Local secrets, credentials, and certificates
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+secrets/
+certs/
+
+# Local Kafka runtime data
+/kafka-logs/
+/zookeeper-data/
+/data/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,73 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Package ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            os: windows-latest
+            script: win
+            artifact-path: release/*.exe
+          - platform: macos
+            os: macos-latest
+            script: mac
+            artifact-path: release/*.zip
+          - platform: linux
+            os: ubuntu-latest
+            script: linux
+            artifact-path: release/*.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Build backend jar
+        run: npm run backend:build
+      - name: Package desktop app
+        run: npm run dist:${{ matrix.script }}
+      - name: Upload platform package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}-packages
+          path: ${{ matrix.artifact-path }}
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download platform packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Publish release with installers and archives
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Kafka Operations ${{ github.ref_name }}
+          generate_release_notes: true
+          files: release-assets/*
